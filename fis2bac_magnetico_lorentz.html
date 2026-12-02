@@ -13,65 +13,68 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:18px max(3vw,14px) 10px}
-h1{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.05;font-weight:800;text-wrap:balance}
+@media(min-width:901px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0}}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(2vw,12px) 8px}
+h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;font-weight:800;text-wrap:balance}
 .aut{color:var(--mut);font-size:15px}.hr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.lang{display:flex;gap:4px}.lang button{min-height:36px;padding:4px 10px;font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:0 max(3vw,14px) 14px}
-#stage{position:relative;min-height:540px;border-radius:14px;overflow:hidden;background:#101317;touch-action:none;cursor:grab}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;padding:0 max(2vw,12px) 10px}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+#stage{position:relative;flex:1;min-height:280px;border-radius:14px;overflow:hidden;background:#101317;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .vbtn{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 .vbtn button{background:#1f242c;color:#e8eaee;border:1px solid #39404b}
-.panel{display:flex;flex-direction:column;gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.box h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.panel{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.box h3{margin:0 0 3px;font-size:15px;font-weight:700}
 label{display:block;font-size:14px;color:var(--mut)}
-select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
-input[type=range]{width:100%;accent-color:var(--acc);height:28px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:34px}
+input[type=range]{width:100%;accent-color:var(--acc);height:22px;margin:2px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hd>h3,.hd>span{flex:none;margin:0}.hd>input{min-width:0}.hd{margin-bottom:2px}
+button{font:inherit;font-size:14px;font-weight:600;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.info{font-size:14px;color:var(--mut);margin-top:6px}
-.small{font-size:13px;color:var(--mut)}
-.radio{display:flex;gap:6px;align-items:flex-start;font-size:14px;color:var(--ink);margin:4px 0;cursor:pointer}
+.info{font-size:13px;color:var(--mut);margin-top:3px}
+.small{font-size:13px;line-height:1.3;color:var(--mut)}
+.radio{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.3;color:var(--ink);margin:3px 0;cursor:pointer}
 .radio input{margin-top:4px}
 #cust{display:none;margin-top:8px}
-.res{padding:0 max(3vw,14px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.card b{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.card span{font-size:13px;color:var(--mut)}
-.form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.9}
+.res{display:flex;flex-direction:column;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;line-height:1.3}
+.card b{display:block;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card span{font-size:13px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:14px;line-height:1.65}
 .form div{overflow-x:auto;white-space:nowrap}
 .warn{color:#d9822b;font-size:14px}
-@media(max-width:900px){main,.res{grid-template-columns:minmax(0,1fr)}#stage{min-height:420px}}
-@media(max-width:600px){#stage{min-height:360px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{flex:none;height:420px}.panel{overflow:visible}}
+@media(max-width:600px){#stage{height:360px}}
 </style></head><body>
 <header><h1 data-i="title">Campo magnético: fuerza de Lorentz</h1><div class="hr"><div class="aut"><span data-i="by">por</span> Xabier Díaz «Xabbihutt»</div><div class="lang" role="group" aria-label="Idioma"><button data-l="gl">Galego</button><button data-l="es">Castellano</button><button data-l="en">English</button></div></div></header>
 <main>
+ <div class="left">
   <div id="stage"><canvas id="cv"></canvas>
     <div class="vbtn"><button id="b2d" data-i="v2d">Vista 2D</button><button id="b3d" data-i="v3d">Vista 3D</button></div>
   </div>
+  <section class="res"><div class="cards" id="cards"></div><div class="form" id="form"></div></section>
+ </div>
   <div class="panel">
     <div class="box"><h3 data-i="hPart">Partícula</h3>
       <select id="sp" aria-label="Partícula"></select>
       <div id="cust"><div class="row"><div><label for="cm" data-i="cm">Masa (u)</label><input id="cm" type="number" step="any" value="1"></div><div><label for="cq" data-i="cq">Carga (e)</label><input id="cq" type="number" step="any" value="1"></div></div></div>
       <div class="info" id="pinfo"></div>
     </div>
-    <div class="box"><h3 data-i="hVel">Velocidad v</h3>
-      <input type="range" id="rv" min="2" max="7.4768" step="0.01" aria-label="Velocidad">
-      <div class="row"><input type="text" id="tv" aria-label="Velocidad en m/s"><span style="flex:none">m/s</span></div>
-      <div class="small" data-i="vnote">Hasta 0,1c (≈3·10⁷ m/s): aproximación no relativista.</div>
-      <label for="rt" style="margin-top:8px"><span data-i="ang">Ángulo entre v y B:</span> <b id="ot">90°</b></label>
+    <div class="box"><div class="row hd"><h3 data-i="hVel">Velocidad v</h3><input type="text" id="tv" aria-label="m/s"><span>m/s</span></div>
+      <input type="range" id="rv" min="2" max="7.4768" step="0.01" aria-label="v">
+      <div class="small" data-i="vnote">Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)</div>
+      <label for="rt" style="margin-top:4px"><span data-i="ang">Ángulo entre v y B:</span> <b id="ot">90°</b></label>
       <input type="range" id="rt" min="15" max="165" step="1" value="90">
-      <div class="small" data-i="angnote">90° → circunferencia. Otro ángulo → hélice (mírala en 3D).</div>
+      <div class="small" data-i="angnote">90° → circunferencia · otro → hélice (en 3D)</div>
     </div>
-    <div class="box"><h3 data-i="hB">Campo magnético B</h3>
-      <input type="range" id="rb" min="-5" max="1" step="0.01" aria-label="Intensidad del campo">
-      <div class="row"><input type="text" id="tb" aria-label="Campo en teslas"><span style="flex:none">T</span></div>
-      <div class="row" style="margin-top:8px"><button id="bout" data-i="out">⊙ Hacia fuera</button><button id="bin" data-i="in">⊗ Hacia dentro</button></div>
+    <div class="box"><div class="row hd"><h3 data-i="hB">Campo magnético B</h3><input type="text" id="tb" aria-label="T"><span>T</span></div>
+      <input type="range" id="rb" min="-5" max="1" step="0.01" aria-label="B">
+      <div class="row" style="margin-top:4px"><button id="bout" data-i="out">⊙ Hacia fuera</button><button id="bin" data-i="in">⊗ Hacia dentro</button></div>
     </div>
     <div class="box"><h3 data-i="hReg">Región del campo</h3>
       <label class="radio"><input type="radio" name="md" value="orb" checked> <span data-i="orb">Todo el plano: B se activa cuando la partícula llega al centro y orbita sin parar</span></label>
@@ -79,13 +82,11 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     </div>
     <div class="box">
       <div class="row"><button class="go" id="bgo" data-i="go">▶ Lanzar</button><button id="bpa">⏸ Pausa</button></div>
-      <label for="rs" style="margin-top:8px" data-i="anim">Velocidad de la animación</label>
-      <input type="range" id="rs" min="0.25" max="3" step="0.05" value="1">
+      <div class="row" style="margin-top:4px"><label for="rs" style="flex:none" data-i="anim">Velocidad de la animación</label><input type="range" id="rs" min="0.25" max="3" step="0.05" value="1"></div>
       <label class="radio"><input type="checkbox" id="lk"> <span data-i="lock">Fijar la escala (para comparar radios entre partículas, v o B)</span></label>
     </div>
   </div>
 </main>
-<section class="res"><div class="cards" id="cards"></div><div class="form" id="form"></div></section>
 <script>
 {
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),stage=document.getElementById('stage'),$=id=>document.getElementById(id);
@@ -99,18 +100,18 @@ const P=[
  {n:'Deuterón',s:'d⁺',m:3.3435837e-27,q:1},{n:'Partícula alfa',s:'α²⁺',m:6.6446573e-27,q:2},
  {n:'Personalizada',s:'X',x:1}];
 const L={
-es:{title:'Campo magnético: fuerza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidad v',vnote:'Hasta 0,1c (≈3·10⁷ m/s): aproximación no relativista.',ang:'Ángulo entre v y B:',angnote:'90° → circunferencia. Otro ángulo → hélice (mírala en 3D).',hB:'Campo magnético B',out:'⊙ Hacia fuera',in:'⊗ Hacia dentro',hReg:'Región del campo',orb:'Todo el plano: B se activa cuando la partícula llega al centro y orbita sin parar',semi:'Semiplano: entra por un borde, da media vuelta y sale (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Velocidad de la animación',lock:'Fijar la escala (para comparar radios entre partículas, v o B)',
- cF:'Fuerza de Lorentz',cr:'Radio de giro',cT:'Periodo',cf:'Frecuencia',cs:'Sentido de giro (visto de frente)',nospin:'no gira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso de la hélice',
+es:{title:'Campo magnético: fuerza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidad',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)',ang:'Ángulo entre v y B:',angnote:'90° → circunferencia · otro → hélice (en 3D)',hB:'Campo B',out:'⊙ Hacia fuera',in:'⊗ Hacia dentro',hReg:'Región del campo',orb:'Todo el plano: B se activa cuando la partícula llega al centro y orbita sin parar',semi:'Semiplano: entra por un borde, da media vuelta y sale (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Animación',lock:'Fijar la escala (para comparar radios entre partículas, v o B)',
+ cF:'Fuerza de Lorentz',cr:'Radio de giro',cT:'Periodo',cf:'Frecuencia',cs:'Sentido de giro',nospin:'no gira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso de la hélice',
  neutral:'La partícula no tiene carga: <b>F = q·v·B·sen θ = 0</b>. No se desvía.',sen:'sen',pitch:'paso',fnote:'La fuerza es siempre perpendicular a v: cambia la dirección, no el módulo de la velocidad.',
  plane:'plano de la pantalla',edge:'borde del campo',st0:'Partícula sin carga: F = 0, sigue en línea recta',st1:'B = 0 hasta que la partícula llegue al centro',st2:'Ha salido del campo: vuelve a ir en línea recta',st3:'Dentro del campo: F = q · v × B',st4:'Se acerca al campo',hint:'Arrastra para girar · rueda para acercar',end:'Fin del recorrido visible. Pulsa «Lanzar» para repetir.',
  P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pion positivo','Pion negativo','Deuterón','Partícula alfa','Personalizada']},
-gl:{title:'Campo magnético: forza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidade v',vnote:'Ata 0,1c (≈3·10⁷ m/s): aproximación non relativista.',ang:'Ángulo entre v e B:',angnote:'90° → circunferencia. Outro ángulo → hélice (mírala en 3D).',hB:'Campo magnético B',out:'⊙ Cara a fóra',in:'⊗ Cara a dentro',hReg:'Rexión do campo',orb:'Todo o plano: B actívase cando a partícula chega ao centro e orbita sen parar',semi:'Semiplano: entra por un bordo, dá media volta e sae (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Velocidade da animación',lock:'Fixar a escala (para comparar raios entre partículas, v ou B)',
- cF:'Forza de Lorentz',cr:'Raio de xiro',cT:'Período',cf:'Frecuencia',cs:'Sentido de xiro (visto de fronte)',nospin:'non xira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso da hélice',
+gl:{title:'Campo magnético: forza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidade',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (non relativista)',ang:'Ángulo entre v e B:',angnote:'90° → circunferencia · outro → hélice (en 3D)',hB:'Campo B',out:'⊙ Cara a fóra',in:'⊗ Cara a dentro',hReg:'Rexión do campo',orb:'Todo o plano: B actívase cando a partícula chega ao centro e orbita sen parar',semi:'Semiplano: entra por un bordo, dá media volta e sae (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Animación',lock:'Fixar a escala (para comparar raios entre partículas, v ou B)',
+ cF:'Forza de Lorentz',cr:'Raio de xiro',cT:'Período',cf:'Frecuencia',cs:'Sentido de xiro',nospin:'non xira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso da hélice',
  neutral:'A partícula non ten carga: <b>F = q·v·B·sen θ = 0</b>. Non se desvía.',sen:'sen',pitch:'paso',fnote:'A forza é sempre perpendicular a v: cambia a dirección, non o módulo da velocidade.',
  plane:'plano da pantalla',edge:'bordo do campo',st0:'Partícula sen carga: F = 0, segue en liña recta',st1:'B = 0 ata que a partícula chegue ao centro',st2:'Saíu do campo: volve ir en liña recta',st3:'Dentro do campo: F = q · v × B',st4:'Achégase ao campo',hint:'Arrastra para xirar · roda para achegar',end:'Fin do percorrido visible. Preme «Lanzar» para repetir.',
  P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pión positivo','Pión negativo','Deuterón','Partícula alfa','Personalizada']},
-en:{title:'Magnetic field: Lorentz force',by:'by',v2d:'2D view',v3d:'3D view',hPart:'Particle',cm:'Mass (u)',cq:'Charge (e)',hVel:'Velocity v',vnote:'Up to 0.1c (≈3·10⁷ m/s): non-relativistic approximation.',ang:'Angle between v and B:',angnote:'90° → circle. Any other angle → helix (view it in 3D).',hB:'Magnetic field B',out:'⊙ Out of the screen',in:'⊗ Into the screen',hReg:'Field region',orb:'Whole plane: B switches on when the particle reaches the centre and it orbits endlessly',semi:'Half-plane: it enters through an edge, makes a half turn and leaves (spectrometer)',go:'▶ Launch',pause:'⏸ Pause',resume:'▶ Resume',anim:'Animation speed',lock:'Lock the scale (to compare radii between particles, v or B)',
- cF:'Lorentz force',cr:'Radius',cT:'Period',cf:'Frequency',cs:'Direction of rotation (front view)',nospin:'no rotation',ccw:'anticlockwise ↺',cw:'clockwise ↻',cp:'Helix pitch',
+en:{title:'Magnetic field: Lorentz force',by:'by',v2d:'2D view',v3d:'3D view',hPart:'Particle',cm:'Mass (u)',cq:'Charge (e)',hVel:'Velocity',vnote:'Max. 0.1c ≈ 3·10⁷ m/s (non-relativistic)',ang:'Angle between v and B:',angnote:'90° → circle · other → helix (see 3D)',hB:'Field B',out:'⊙ Out of the screen',in:'⊗ Into the screen',hReg:'Field region',orb:'Whole plane: B switches on when the particle reaches the centre and it orbits endlessly',semi:'Half-plane: it enters through an edge, makes a half turn and leaves (spectrometer)',go:'▶ Launch',pause:'⏸ Pause',resume:'▶ Resume',anim:'Animation',lock:'Lock the scale (to compare radii between particles, v or B)',
+ cF:'Lorentz force',cr:'Radius',cT:'Period',cf:'Frequency',cs:'Rotation',nospin:'no rotation',ccw:'anticlockwise ↺',cw:'clockwise ↻',cp:'Helix pitch',
  neutral:'The particle has no charge: <b>F = q·v·B·sin θ = 0</b>. It is not deflected.',sin:'sin',sen:'sin',pitch:'pitch',fnote:'The force is always perpendicular to v: it changes the direction of the velocity, not its magnitude.',
  plane:'screen plane',edge:'field edge',st0:'Uncharged particle: F = 0, it keeps moving in a straight line',st1:'B = 0 until the particle reaches the centre',st2:'It has left the field: straight line again',st3:'Inside the field: F = q · v × B',st4:'Approaching the field',hint:'Drag to rotate · wheel to zoom',end:'End of the visible path. Press «Launch» to repeat.',
  P:['Electron','Positron','Proton','Antiproton','Neutron','Muon','Antimuon','Positive pion','Negative pion','Deuteron','Alpha particle','Custom']}};
