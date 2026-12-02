@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo magnético · Lorentz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: aula de 2º Bach, claro y preciso, como un buen libro de física
+   IDEA: cámara de niebla / espectrómetro: la traza de la partícula en un campo
+   PICTURE: lienzo oscuro grande con la partícula, vectores v, F, B y radio, girable en 3D
+   COLOUR and TYPE: blanco + lienzo grafito; v verde, F rojo, B azul, r violeta; Archivo
+   LAYOUT: título y autor arriba, lienzo + panel de control, resultados y fórmulas debajo */
+:root{color-scheme:light;--bg:#fbfbfc;--ink:#14171c;--mut:#5b6370;--card:#fff;--line:#dde1e7;--pan:#eaf0f8;--pb:#8ea6c9;--bb:#b9c6d8;--pt:#2b5aa8;--acc:#2f6fe4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0e11;--ink:#e8eaee;--mut:#9aa3b0;--card:#15181d;--line:#2a2f37;--pan:#141a23;--pb:#40506a;--bb:#2f3a4a;--pt:#8fb3ec}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0e11;--ink:#e8eaee;--mut:#9aa3b0;--card:#15181d;--line:#2a2f37;--pan:#141a23;--pb:#40506a;--bb:#2f3a4a;--pt:#8fb3ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+@media(min-width:901px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0}}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:6px max(2vw,12px) 6px}
+h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;font-weight:800;text-wrap:balance}
+.aut{color:var(--mut);font-size:15px}.hr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.lang{display:flex;gap:4px}.lang button{min-height:36px;padding:4px 10px;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 318px 226px;gap:10px;padding:0 max(2vw,12px) 10px}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+#stage{position:relative;flex:1;min-height:280px;border-radius:14px;overflow:hidden;background:#101317;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.vbtn{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.vbtn button{background:#1f242c;color:#e8eaee;border:1px solid #39404b}
+.panel{display:flex;flex-direction:column;gap:5px;min-height:0;overflow-y:auto;background:var(--pan);border:2px solid var(--pb);border-radius:12px;padding:5px}
+.box{background:var(--card);border:1.5px solid var(--bb);border-radius:8px;padding:5px 11px}
+.box h3{margin:0 0 3px;font-size:15px;font-weight:700}
+label{display:block;font-size:14px;color:var(--mut)}
+select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:34px}
+input[type=range]{width:100%;accent-color:var(--acc);height:22px;margin:2px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hd>h3,.hd>span{flex:none;margin:0}.hd>input{min-width:0}.hd{margin-bottom:2px}
+button{white-space:nowrap;font:inherit;font-size:14px;font-weight:600;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info{font-size:13px;color:var(--mut);margin-top:3px}
+.small{font-size:13px;line-height:1.3;color:var(--mut)}
+.radio{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.3;color:var(--ink);margin:3px 0;cursor:pointer}
+.radio input{margin-top:4px}
+#cust{display:none;margin-top:8px}
+.res .box h3{margin:0}
+.panel>h2{margin:0 2px 1px;font-size:16px;font-weight:800;color:var(--pt);line-height:1.2}
+#res{display:flex;flex-direction:column;gap:5px}
+.fx{font-size:14px;color:var(--mut);white-space:nowrap}
+.val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+.warn{color:#d9822b;font-size:14px}
+@media(max-width:1100px) and (min-width:901px){main{grid-template-columns:minmax(0,1fr) 290px 200px}.fx{white-space:normal}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{flex:none;height:420px}.panel{overflow:visible}}
+@media(max-width:600px){#stage{height:360px}}
+</style></head><body>
+<header><h1 data-i="title">Campo magnético: fuerza de Lorentz</h1><div class="hr"><div class="aut"><span data-i="by">por</span> Xabier Díaz «Xabbihutt»</div><div class="lang" role="group" aria-label="Idioma"><button data-l="gl">Galego</button><button data-l="es">Castellano</button><button data-l="en">English</button></div></div></header>
+<main>
+ <div class="left">
+  <div id="stage"><canvas id="cv"></canvas>
+    <div class="vbtn"><button id="b2d" data-i="v2d">Vista 2D</button><button id="b3d" data-i="v3d">Vista 3D</button></div>
+  </div>
+ </div>
+  <div class="panel"><h2 data-i="hCfg">Configuración</h2>
+    <div class="box"><h3 data-i="hPart">Partícula</h3>
+      <select id="sp" aria-label="Partícula"></select>
+      <div id="cust"><div class="row"><div><label for="cm" data-i="cm">Masa (u)</label><input id="cm" type="number" step="any" value="1"></div><div><label for="cq" data-i="cq">Carga (e)</label><input id="cq" type="number" step="any" value="1"></div></div></div>
+      <div class="info" id="pinfo"></div>
+    </div>
+    <div class="box"><div class="row hd"><h3 data-i="hVel">Velocidad v</h3><input type="text" id="tv" aria-label="m/s"><span>m/s</span></div>
+      <input type="range" id="rv" min="2" max="7.4768" step="0.01" aria-label="v">
+      <div class="small" data-i="vnote">Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)</div>
+      <div class="row" style="margin-top:4px"><label for="rt" style="flex:none"><span data-i="ang">Ángulo v–B:</span> <b id="ot" style="display:inline-block;width:2.6em">90°</b></label><input type="range" id="rt" min="15" max="165" step="1" value="90"></div>
+      <div class="small" data-i="angnote">90° → circunferencia · otro → hélice (en 3D)</div>
+    </div>
+    <div class="box"><div class="row hd"><h3 data-i="hB">Campo magnético B</h3><input type="text" id="tb" aria-label="T"><span>T</span></div>
+      <input type="range" id="rb" min="-5" max="1" step="0.01" aria-label="B">
+      <div class="row" style="margin-top:4px"><button id="bout" data-i="out">⊙ Hacia fuera</button><button id="bin" data-i="in">⊗ Hacia dentro</button></div>
+      <div class="sub"><div class="small" data-i="hReg">Región del campo</div>
+      <label class="radio"><input type="radio" name="md" value="orb" checked> <span data-i="orb">Todo el plano: B se activa en el centro y orbita sin parar</span></label>
+      <label class="radio"><input type="radio" name="md" value="semi"> <span data-i="semi">Semiplano: media vuelta y sale (espectrómetro)</span></label></div>
+    </div>
+    <div class="box"><h3 data-i="hAnim">Animación</h3>
+      <div class="row"><button class="go" id="bgo" data-i="go">▶ Lanzar</button><button id="bpa">⏸ Pausa</button><button id="brs" data-i="restart">↺ Reiniciar</button></div>
+      <div class="row" style="margin-top:4px"><label for="rs" style="flex:none" data-i="anim">Velocidad de la animación</label><input type="range" id="rs" min="0.25" max="3" step="0.05" value="1"></div>
+      <label class="radio"><input type="checkbox" id="lk"> <span data-i="lock">Fijar la escala (comparar radios)</span></label>
+    </div>
+  </div>
+  <div class="panel res"><h2 data-i="hRes">Resultados</h2><div id="res"></div></div>
+</main>
+<script>
+{
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),stage=document.getElementById('stage'),$=id=>document.getElementById(id);
+const U=1.66053907e-27,E=1.602176634e-19,C0=2.99792458e8,VV=220;
+const P=[
+ {n:'Electrón',s:'e⁻',m:9.1093837e-31,q:-1},{n:'Positrón',s:'e⁺',m:9.1093837e-31,q:1},
+ {n:'Protón',s:'p⁺',m:1.67262192e-27,q:1},{n:'Antiprotón',s:'p̄',m:1.67262192e-27,q:-1},
+ {n:'Neutrón',s:'n',m:1.6749275e-27,q:0},
+ {n:'Muón',s:'μ⁻',m:1.8835316e-28,q:-1},{n:'Antimuón',s:'μ⁺',m:1.8835316e-28,q:1},
+ {n:'Pion positivo',s:'π⁺',m:2.48806e-28,q:1},{n:'Pion negativo',s:'π⁻',m:2.48806e-28,q:-1},
+ {n:'Deuterón',s:'d⁺',m:3.3435837e-27,q:1},{n:'Partícula alfa',s:'α²⁺',m:6.6446573e-27,q:2},
+ {n:'Personalizada',s:'X',x:1}];
+const L={
+es:{hCfg:'Configuración',hRes:'Resultados',title:'Campo magnético: fuerza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidad',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)',ang:'Ángulo v–B:',angnote:'90° → circunferencia · otro → hélice (en 3D)',hB:'Campo B',out:'⊙ Hacia fuera',in:'⊗ Hacia dentro',hReg:'Región del campo',orb:'Todo el plano: B se activa en el centro y orbita sin parar',semi:'Semiplano: media vuelta y sale (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',restart:'↺ Reiniciar',ready:'Pulsa «Lanzar». Sin reiniciar, las trayectorias se superponen',anim:'Velocidad',lock:'Fijar la escala (comparar radios)',
+ cF:'Fuerza de Lorentz',cr:'Radio de giro',cT:'Periodo',cf:'Frecuencia',cs:'Sentido de giro',csn:'visto de frente',hAnim:'Animación',nospin:'no gira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso de la hélice',
+ neutral:'Sin carga: no se desvía.',sen:'sen',pitch:'paso',fnote:'La fuerza es siempre perpendicular a v: cambia la dirección, no el módulo de la velocidad.',
+ plane:'plano de la pantalla',edge:'borde del campo',st0:'Partícula sin carga: F = 0, sigue en línea recta',st1:'B = 0 hasta que la partícula llegue al centro',st2:'Ha salido del campo: vuelve a ir en línea recta',st3:'Dentro del campo: F = q · v × B',st4:'Se acerca al campo',hint:'Arrastra para girar · rueda para acercar',end:'Fin del recorrido visible. «Lanzar» superpone otra; «Reiniciar» borra.',
+ P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pion positivo','Pion negativo','Deuterón','Partícula alfa','Personalizada']},
+gl:{hCfg:'Configuración',hRes:'Resultados',title:'Campo magnético: forza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidade',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (non relativista)',ang:'Ángulo v–B:',angnote:'90° → circunferencia · outro → hélice (en 3D)',hB:'Campo B',out:'⊙ Cara a fóra',in:'⊗ Cara a dentro',hReg:'Rexión do campo',orb:'Todo o plano: B actívase no centro e orbita sen parar',semi:'Semiplano: media volta e sae (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',restart:'↺ Reiniciar',ready:'Preme «Lanzar». Sen reiniciar, as traxectorias superpóñense',anim:'Velocidade',lock:'Fixar a escala (comparar raios)',
+ cF:'Forza de Lorentz',cr:'Raio de xiro',cT:'Período',cf:'Frecuencia',cs:'Sentido de xiro',csn:'visto de fronte',hAnim:'Animación',nospin:'non xira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso da hélice',
+ neutral:'Sen carga: non se desvía.',sen:'sen',pitch:'paso',fnote:'A forza é sempre perpendicular a v: cambia a dirección, non o módulo da velocidade.',
+ plane:'plano da pantalla',edge:'bordo do campo',st0:'Partícula sen carga: F = 0, segue en liña recta',st1:'B = 0 ata que a partícula chegue ao centro',st2:'Saíu do campo: volve ir en liña recta',st3:'Dentro do campo: F = q · v × B',st4:'Achégase ao campo',hint:'Arrastra para xirar · roda para achegar',end:'Fin do percorrido visible. «Lanzar» superpón outra; «Reiniciar» borra.',
+ P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pión positivo','Pión negativo','Deuterón','Partícula alfa','Personalizada']},
+en:{hCfg:'Settings',hRes:'Results',title:'Magnetic field: Lorentz force',by:'by',v2d:'2D view',v3d:'3D view',hPart:'Particle',cm:'Mass (u)',cq:'Charge (e)',hVel:'Velocity',vnote:'Max. 0.1c ≈ 3·10⁷ m/s (non-relativistic)',ang:'Angle v–B:',angnote:'90° → circle · other → helix (see 3D)',hB:'Field B',out:'⊙ Out of the screen',in:'⊗ Into the screen',hReg:'Field region',orb:'Whole plane: B switches on at the centre, endless orbit',semi:'Half-plane: half turn and out (spectrometer)',go:'▶ Launch',pause:'⏸ Pause',resume:'▶ Resume',restart:'↺ Reset',ready:'Press «Launch». Without resetting, paths are overlaid',anim:'Speed',lock:'Lock the scale (compare radii)',
+ cF:'Lorentz force',cr:'Radius',cT:'Period',cf:'Frequency',cs:'Direction of rotation',csn:'front view',hAnim:'Animation',nospin:'no rotation',ccw:'anticlockwise ↺',cw:'clockwise ↻',cp:'Helix pitch',
+ neutral:'No charge: it is not deflected.',sin:'sin',sen:'sin',pitch:'pitch',fnote:'The force is always perpendicular to v: it changes the direction of the velocity, not its magnitude.',
+ plane:'screen plane',edge:'field edge',st0:'Uncharged particle: F = 0, it keeps moving in a straight line',st1:'B = 0 until the particle reaches the centre',st2:'It has left the field: straight line again',st3:'Inside the field: F = q · v × B',st4:'Approaching the field',hint:'Drag to rotate · wheel to zoom',end:'End of the visible path. «Launch» overlays another; «Reset» clears.',
+ P:['Electron','Positron','Proton','Antiproton','Neutron','Muon','Antimuon','Positive pion','Negative pion','Deuteron','Alpha particle','Custom']}};
+let lang='es';try{lang=localStorage.getItem('lorentz-lang')||'es'}catch(e){}if(!L[lang])lang='es';
+const t=k=>L[lang][k];
+let S={pi:0,v:1e6,B:1e-3,dir:1,th:90,mode:'orb',sp:1,lock:false,cm:1,cq:1};
+let W=800,H=540,base=540,pxm=0,cam={yaw:0,pitch:0,zoom:1},anim=null,ph,sim,tg={x:0,y:0},run=false,Zmax=500;
+const sup=n=>String(n).replace(/[-0-9]/g,c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+function fmt(x,d=3){if(!isFinite(x))return'∞';if(x===0)return'0';const sg=x<0?'−':'';x=Math.abs(x);let e=Math.floor(Math.log10(x)),m=x/10**e,ms=m.toFixed(d-1);if(parseFloat(ms)>=10){e++;ms=(m/10).toFixed(d-1)}return sg+ms.replace('.',',')+(e?'·10'+sup(e):'')}
+function parseNum(s){s=s.replace(/\s/g,'').replace(/,/g,'.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>'0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).replace(/[·x×*]10\^?/,'e').replace(/^10\^/,'1e');return Number(s)}
+const part=()=>{const p=P[S.pi];return p.x?{...p,m:S.cm*U,q:S.cq}:p};
+function phys(){const p=part(),q=p.q*E,m=p.m,th=S.th*Math.PI/180,aq=Math.abs(q);
+ const r=q?m*S.v*Math.sin(th)/(aq*S.B):Infinity,T=q?2*Math.PI*m/(aq*S.B):Infinity;
+ return{p,q,m,th,F:aq*S.v*S.B*Math.sin(th),r,T,pitch:S.v*Math.cos(th)*T,s:q?-Math.sign(q*S.dir):0}}
+let ghosts=[];
+function keep(){if(sim&&sim.trail.length>5){ghosts.push({tr:sim.trail,col:pcol(),s:ph.p.s});if(ghosts.length>10)ghosts.shift()}}
+function change(){keep();reset(false)}
+function reset(go){const hold=ghosts.length>0;ph=phys();
+ if(ph.q&&((!S.lock&&!hold)||!pxm))pxm=0.27*base/ph.r;
+ const rpx=ph.q?ph.r*pxm:Infinity,s=ph.s,om=ph.q?VV/rpx:0;
+ const vzv=Math.abs(S.th-90)<0.5?0:VV*Math.cos(ph.th)/Math.sin(ph.th)*S.dir;
+ Zmax=base;if(!hold)tg={x:0,y:ph.q?s*Math.min(rpx,0.3*base):0};
+ else{let lo=0,hi=0;ghosts.forEach(o=>o.tr.forEach(q=>{if(Math.abs(q[0])<W){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])}}));
+  if(ph.q&&rpx<3*base){lo=Math.min(lo,s*rpx*2);hi=Math.max(hi,s*rpx*2)}lo=Math.max(lo,-1.5*base);hi=Math.min(hi,1.5*base);
+  tg={x:0,y:(lo+hi)/2};const need=Math.min(1,0.88*H/Math.max(1,hi-lo));if(need<cam.zoom)cam.zoom=need}
+ const ta=Math.min((W/2+30)/VV,vzv?0.5*Zmax/Math.abs(vzv):1e9);
+ sim={t:0,ta,x0:-VV*ta,rpx,om,s,vzv,zoff:-Math.sign(vzv)*0.9*Zmax,cy:s*rpx,phi0:s>0?-Math.PI/2:Math.PI/2,trail:[],done:false,msg:''};
+ run=!!go;ui()}
+function pos(t){const m=sim,z=m.zoff+m.vzv*(t-m.ta);
+ if(t<m.ta||!ph.q)return{x:m.x0+VV*t,y:0,z,v:[VV,0,m.vzv],f:false};
+ const te=t-m.ta,half=Math.PI/m.om;
+ if(S.mode==='semi'&&te>half){const u=te-half;return{x:-VV*u,y:2*m.cy,z,v:[-VV,0,m.vzv],f:false,out:1}}
+ const a=m.phi0+m.s*m.om*te;return{x:m.rpx*Math.cos(a),y:m.cy+m.rpx*Math.sin(a),z,v:[-m.s*VV*Math.sin(a),m.s*VV*Math.cos(a),m.vzv],f:true}}
+function rot(x,y,z){const a=cam.yaw,b=cam.pitch,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),x1=ca*x+sa*z,z1=-sa*x+ca*z;return[x1,cb*y-sb*z1,sb*y+cb*z1]}
+function prj(x,y,z){const r=rot(x-tg.x,y-tg.y,z),D=3.5*base,f=D/Math.max(D-r[2],80)*cam.zoom;return[W/2+r[0]*f,H/2-r[1]*f]}
+function seg(a,b,col,w,dash){const p=prj(...a),q=prj(...b);g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([])}
+function label(t,x,y,col,bg){g.font='600 15px Archivo,sans-serif';const w=g.measureText(t).width;if(bg){g.fillStyle='rgba(16,19,23,.85)';g.beginPath();g.roundRect?g.roundRect(x-w/2-6,y-11,w+12,22,6):g.rect(x-w/2-6,y-11,w+12,22);g.fill()}g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function sym(x,y,out,col,r,ring){g.strokeStyle=col;g.fillStyle=col;if(ring){g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}const k=ring?r*.6:r;
+ if(out){g.beginPath();g.arc(x,y,ring?r*.3:r*.55,0,7);g.fill()}else{g.lineWidth=ring?2:1.6;g.beginPath();g.moveTo(x-k*.7,y-k*.7);g.lineTo(x+k*.7,y+k*.7);g.moveTo(x+k*.7,y-k*.7);g.lineTo(x-k*.7,y+k*.7);g.stroke()}}
+function arrow(o,d,len,col,lab,w,ring){const n=Math.hypot(...d);if(!n)return;d=d.map(v=>v/n);const dc=rot(...d),p=prj(...o);
+ if(Math.hypot(dc[0],dc[1])<0.26){sym(p[0],p[1],dc[2]>0,col,ring?10:4,ring);if(lab)label(lab,p[0]+16,p[1]-16,col);return}
+ const q=prj(o[0]+d[0]*len,o[1]+d[1]*len,o[2]+d[2]*len),an=Math.atan2(q[1]-p[1],q[0]-p[0]),L=Math.hypot(q[0]-p[0],q[1]-p[1]),h=Math.min(ring?12:7,L*.45);
+ g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0]-h*.8*Math.cos(an),q[1]-h*.8*Math.sin(an));g.stroke();
+ g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]-h*Math.cos(an-.42),q[1]-h*Math.sin(an-.42));g.lineTo(q[0]-h*Math.cos(an+.42),q[1]-h*Math.sin(an+.42));g.fill();
+ if(lab)label(lab,q[0]+14*Math.cos(an),q[1]+14*Math.sin(an),col)}
+const pcol=()=>ph.p.q>0?'#ffb347':ph.p.q<0?'#4fd1ff':'#c9ced6';
+function draw(){g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.fillStyle='#101317';g.fillRect(0,0,W,H);
+ const ang=Math.acos(Math.cos(cam.yaw)*Math.cos(cam.pitch)),a3=Math.min(1,ang/0.3),p=pos(sim.t);
+ const active=S.mode==='semi'||sim.t>=sim.ta,hw=W/2/cam.zoom*(1+a3*.4),hh=H/2/cam.zoom*(1+a3*.4);
+ if(a3>0){g.globalAlpha=a3;const c=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b])=>prj(tg.x+a*W/2,tg.y+b*H/2,0));
+  g.fillStyle='rgba(255,255,255,.035)';g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;g.beginPath();c.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill();g.stroke();
+  label(t('plane'),c[2][0],c[2][1]-14,'rgba(255,255,255,.55)');
+  if(ph.q)seg([0,sim.cy,-Zmax],[0,sim.cy,Zmax],'rgba(199,125,255,.45)',1.5,[6,6]);g.globalAlpha=1}
+ const G=56,L=34,layers=a3>0.05?[0,-0.6*Zmax,0.6*Zmax]:[0];
+ layers.forEach((zl,li)=>{g.globalAlpha=(active?0.75-0.35*a3:0.16)*(li?0.5*a3:1);
+  for(let x=Math.ceil((tg.x-hw)/G)*G;x<=tg.x+hw;x+=G){if(S.mode==='semi'&&x<G/2)continue;
+   for(let y=Math.ceil((tg.y-hh)/G)*G;y<=tg.y+hh;y+=G)arrow([x,y,zl-L/2*S.dir],[0,0,S.dir],L,'#7f9fd0',null,1.4,false)}});g.globalAlpha=1;
+ if(S.mode==='semi'){seg([0,tg.y-hh,0],[0,tg.y+hh,0],'rgba(127,159,208,.8)',1.5,[8,6]);const q=prj(0,tg.y+H/2-24,0);label(t('edge'),q[0]+66,q[1],'#7f9fd0',1)}
+ ghosts.forEach(o=>{g.strokeStyle=o.col;g.globalAlpha=.45;g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();o.tr.forEach((q,i)=>{q=prj(...q);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.setLineDash([]);g.globalAlpha=.8;const e=prj(...o.tr[o.tr.length-1]);label(o.s,e[0]+12,e[1]-12,o.col)});g.globalAlpha=1;
+ if(sim.trail.length>1){g.strokeStyle=pcol();g.globalAlpha=.75;g.lineWidth=2;g.beginPath();sim.trail.forEach((t,i)=>{const q=prj(...t);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.globalAlpha=1}
+ const o=[p.x,p.y,p.z];
+ if(p.f&&ph.q){const c=[0,sim.cy,p.z],cs=prj(...c),ps=prj(...o);seg(c,o,'#c77dff',2.5);g.strokeStyle='#c77dff';g.lineWidth=2;g.beginPath();g.moveTo(cs[0]-6,cs[1]);g.lineTo(cs[0]+6,cs[1]);g.moveTo(cs[0],cs[1]-6);g.lineTo(cs[0],cs[1]+6);g.stroke();
+  const mx=(cs[0]+ps[0])/2,my=(cs[1]+ps[1])/2,an=Math.atan2(ps[1]-cs[1],ps[0]-cs[0]);
+  g.save();g.translate(mx,my);let a=an;if(a>Math.PI/2||a<-Math.PI/2)a+=Math.PI;g.rotate(a);label('r = '+fmt(ph.r)+' m',0,-16,'#c77dff',1);g.restore()}
+ arrow(o,p.v,78,'#3fd17a','v',3.5,true);
+ if(p.f&&ph.q)arrow(o,[-p.x,sim.cy-p.y,0],66,'#ff5a5a','F',3.5,true);
+ if(active&&(p.f||S.mode==='orb')&&a3>0.1&&(S.mode==='orb'||p.x>=0))arrow(o,[0,0,S.dir],62,'#5aa8ff','B',3,true);
+ const ps=prj(...o),rr=9;const gr=g.createRadialGradient(ps[0],ps[1],0,ps[0],ps[1],rr*2.6);gr.addColorStop(0,pcol());gr.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=gr;g.beginPath();g.arc(ps[0],ps[1],rr*2.6,0,7);g.fill();g.fillStyle=pcol();g.beginPath();g.arc(ps[0],ps[1],rr,0,7);g.fill();
+ label(ph.p.s,ps[0]-18,ps[1]+22,pcol());
+ const ox=48,oy=H-48;[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{const d=rot(a,b,c);g.strokeStyle=g.fillStyle='#aab3c0';
+  if(Math.hypot(d[0],d[1])<0.26){sym(ox,oy,d[2]>0,'#aab3c0',7,true);label(n,ox+14,oy+14,'#aab3c0');return}
+  const ex=ox+d[0]*32,ey=oy-d[1]*32;g.lineWidth=2;g.beginPath();g.moveTo(ox,oy);g.lineTo(ex,ey);g.stroke();label(n,ox+d[0]*44,oy-d[1]*44,'#aab3c0')});
+ if(pxm){const pxs=pxm*cam.zoom,Lm=110/pxs,e=10**Math.floor(Math.log10(Lm)),nm=[5,2,1].map(k=>k*e).find(v=>v<=Lm)||e,Lp=nm*pxs;
+  g.strokeStyle='#e8eaee';g.lineWidth=2;g.beginPath();g.moveTo(W-20-Lp,H-30);g.lineTo(W-20,H-30);g.moveTo(W-20-Lp,H-36);g.lineTo(W-20-Lp,H-24);g.moveTo(W-20,H-36);g.lineTo(W-20,H-24);g.stroke();
+  g.font='14px Archivo,sans-serif';g.fillStyle='#c9ced6';g.textAlign='center';g.fillText(fmt(nm,1)+' m',W-20-Lp/2,H-46)}
+ g.textAlign='left';g.font='14px Archivo,sans-serif';g.fillStyle='#c9ced6';
+ const st=t(!run&&sim.t===0?'ready':!ph.q?'st0':!active?'st1':p.out?'st2':p.f?'st3':'st4');
+ g.fillText(st,14,24);g.fillStyle='#7d8693';g.fillText(t('hint'),14,44);
+ if(sim.msg){g.fillStyle='#ffd27a';g.fillText(t(sim.msg),14,64)}}
+function ui(){const p=ph.p,th=S.th;$('pinfo').innerHTML=`m = ${fmt(p.m)} kg<br>q = ${p.q?(p.q>0?'+':'−')+(Math.abs(p.q)===1?'':String(Math.abs(p.q)).replace('.',','))+'e':'0'} ${p.q?'= '+fmt(p.q*E)+' C':''}`;
+ const sn=t('sen'),B=(h,fx,v,x='')=>`<div class="box"><h3>${h}</h3>${fx?`<div class="fx">${fx}</div>`:''}<div class="val">${v}</div>${x}</div>`;
+ $('res').innerHTML=!p.q?B(t('cF'),'F = |q|·v·B·'+sn+' θ','0 N',`<div class="small">${t('neutral')}</div>`):
+ B(t('cF'),`F = |q|·v·B·${sn} θ`,fmt(ph.F)+' N',`<div class="small">${t('fnote')}</div>`)+
+ B(t('cr'),`r = m·v·${sn} θ / (|q|·B)`,fmt(ph.r)+' m')+B(t('cT'),'T = 2π·m / (|q|·B)',fmt(ph.T)+' s')+
+ B(t('cf'),'f = 1 / T',fmt(1/ph.T)+' Hz')+B(t('cs'),t('csn'),t(ph.s>0?'ccw':'cw'))+
+ (th!==90?B(t('cp'),`${t('pitch')} = v·cos θ·T`,fmt(Math.abs(ph.pitch))+' m'):'');
+ $('bout').classList.toggle('on',S.dir>0);$('bin').classList.toggle('on',S.dir<0);$('bpa').textContent=t(run?'pause':'resume')}
+function step(dt){if(!run||sim.done)return;const T=dt*S.sp,n=Math.min(600,Math.max(1,Math.ceil((sim.om||0)*T/0.04)));let p;
+ for(let i=0;i<n;i++){sim.t+=T/n;p=pos(sim.t);const l=sim.trail[sim.trail.length-1];if(!l||Math.hypot(p.x-l[0],p.y-l[1],p.z-l[2])>1.5)sim.trail.push([p.x,p.y,p.z])}
+ if(sim.trail.length>5000)sim.trail.splice(0,sim.trail.length-5000);
+ if(sim.t>sim.ta&&((!p.f&&(Math.abs(p.x-tg.x)>W/2+60||Math.abs(p.y-tg.y)>H/2+60))||Math.abs(p.z)>Zmax*1.02)){sim.done=true;run=false;sim.msg='end';ui()}}
+let last=performance.now();
+function frame(now){if(!sim){requestAnimationFrame(frame);return}const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(anim){anim.k=Math.min(1,anim.k+dt/0.7);const e=anim.k*anim.k*(3-2*anim.k);for(const key of['yaw','pitch','zoom'])cam[key]=anim.a[key]+(anim.b[key]-anim.a[key])*e;if(anim.k>=1)anim=null}
+ step(dt);draw();requestAnimationFrame(frame)}
+function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;base=Math.min(W,H);cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio}
+new ResizeObserver(()=>{const first=!sim;size();if(first)reset(true)}).observe(stage);
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY];anim=null;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;cam.yaw+=(e.clientX-drag[0])*0.008;cam.pitch=Math.max(-1.5,Math.min(1.5,cam.pitch+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY]});
+stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+stage.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=Math.max(.35,Math.min(3,cam.zoom*Math.exp(-e.deltaY*0.0012)))},{passive:false});
+const goView=b=>anim={k:0,a:{...cam},b};
+$('b2d').onclick=()=>goView({yaw:0,pitch:0,zoom:1});$('b3d').onclick=()=>goView({yaw:-0.8,pitch:0.4,zoom:0.6});
+function setLang(l){lang=l;try{localStorage.setItem('lorentz-lang',l)}catch(e){}document.documentElement.lang=l;document.title=t('title');
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $('sp').innerHTML=P.map((p,i)=>`<option value="${i}">${t('P')[i]} (${p.s})</option>`).join('');$('sp').value=S.pi;if(ph)ui()}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));setLang(lang);
+$('sp').onchange=e=>{S.pi=+e.target.value;$('cust').style.display=P[S.pi].x?'block':'none';change()};
+$('cm').oninput=e=>{const v=parseFloat(e.target.value);if(v>0){S.cm=v;change()}};
+$('cq').oninput=e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.cq=v;change()}};
+function setV(v,from){S.v=Math.max(100,Math.min(0.1*C0,v));if(from!=='r')$('rv').value=Math.log10(S.v);if(from!=='t')$('tv').value=fmt(S.v);change()}
+function setB(b,from){S.B=Math.max(1e-5,Math.min(10,b));if(from!=='r')$('rb').value=Math.log10(S.B);if(from!=='t')$('tb').value=fmt(S.B);change()}
+$('rv').oninput=e=>setV(10**e.target.value,'r');$('tv').onchange=e=>{const v=parseNum(e.target.value);v>0?setV(v,''):($('tv').value=fmt(S.v))};
+$('rb').oninput=e=>setB(10**e.target.value,'r');$('tb').onchange=e=>{const v=parseNum(e.target.value);v>0?setB(v,''):($('tb').value=fmt(S.B))};
+$('rt').oninput=e=>{S.th=+e.target.value;$('ot').textContent=S.th+'°';change()};
+$('bout').onclick=()=>{S.dir=1;change()};$('bin').onclick=()=>{S.dir=-1;change()};
+document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{S.mode=r.value;change()});
+$('bgo').onclick=()=>{keep();reset(true)};$('brs').onclick=()=>{ghosts=[];sim.trail=[];reset(false)};$('bpa').onclick=()=>{if(sim.done){keep();return reset(true)}run=!run;ui()};
+$('rs').oninput=e=>S.sp=+e.target.value;$('lk').onchange=e=>{S.lock=e.target.checked;if(!S.lock)change()};
+$('rv').value=Math.log10(S.v);$('tv').value=fmt(S.v);$('rb').value=Math.log10(S.B);$('tb').value=fmt(S.B);
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>
