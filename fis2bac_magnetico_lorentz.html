@@ -9,29 +9,30 @@
    PICTURE: lienzo oscuro grande con la partícula, vectores v, F, B y radio, girable en 3D
    COLOUR and TYPE: blanco + lienzo grafito; v verde, F rojo, B azul, r violeta; Archivo
    LAYOUT: título y autor arriba, lienzo + panel de control, resultados y fórmulas debajo */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbfc,#0c0e11);--ink:light-dark(#14171c,#e8eaee);--mut:light-dark(#5b6370,#9aa3b0);--card:light-dark(#fff,#15181d);--line:light-dark(#dde1e7,#2a2f37);--acc:#2f6fe4;--v:#3fd17a;--F:#ff5a5a;--B:#5aa8ff;--r:#c77dff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbfbfc;--ink:#14171c;--mut:#5b6370;--card:#fff;--line:#dde1e7;--pan:#eaf0f8;--pb:#8ea6c9;--bb:#b9c6d8;--pt:#2b5aa8;--acc:#2f6fe4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0e11;--ink:#e8eaee;--mut:#9aa3b0;--card:#15181d;--line:#2a2f37;--pan:#141a23;--pb:#40506a;--bb:#2f3a4a;--pt:#8fb3ec}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0e11;--ink:#e8eaee;--mut:#9aa3b0;--card:#15181d;--line:#2a2f37;--pan:#141a23;--pb:#40506a;--bb:#2f3a4a;--pt:#8fb3ec}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 @media(min-width:901px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0}}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(2vw,12px) 8px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:6px max(2vw,12px) 6px}
 h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;font-weight:800;text-wrap:balance}
 .aut{color:var(--mut);font-size:15px}.hr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.lang{display:flex;gap:4px}.lang button{min-height:36px;padding:4px 10px;font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;padding:0 max(2vw,12px) 10px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 318px 226px;gap:10px;padding:0 max(2vw,12px) 10px}
 .left{display:flex;flex-direction:column;gap:8px;min-height:0}
 #stage{position:relative;flex:1;min-height:280px;border-radius:14px;overflow:hidden;background:#101317;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .vbtn{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 .vbtn button{background:#1f242c;color:#e8eaee;border:1px solid #39404b}
-.panel{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto}
-.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.panel{display:flex;flex-direction:column;gap:5px;min-height:0;overflow-y:auto;background:var(--pan);border:2px solid var(--pb);border-radius:12px;padding:5px}
+.box{background:var(--card);border:1.5px solid var(--bb);border-radius:8px;padding:5px 11px}
 .box h3{margin:0 0 3px;font-size:15px;font-weight:700}
 label{display:block;font-size:14px;color:var(--mut)}
 select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:34px}
 input[type=range]{width:100%;accent-color:var(--acc);height:22px;margin:2px 0}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hd>h3,.hd>span{flex:none;margin:0}.hd>input{min-width:0}.hd{margin-bottom:2px}
-button{font:inherit;font-size:14px;font-weight:600;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button{white-space:nowrap;font:inherit;font-size:14px;font-weight:600;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -40,14 +41,14 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .radio{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.3;color:var(--ink);margin:3px 0;cursor:pointer}
 .radio input{margin-top:4px}
 #cust{display:none;margin-top:8px}
-.res{display:flex;flex-direction:column;gap:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;line-height:1.3}
-.card b{display:block;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.card span{font-size:13px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:14px;line-height:1.65}
-.form div{overflow-x:auto;white-space:nowrap}
+.res .box h3{margin:0}
+.panel>h2{margin:0 2px 1px;font-size:16px;font-weight:800;color:var(--pt);line-height:1.2}
+#res{display:flex;flex-direction:column;gap:5px}
+.fx{font-size:14px;color:var(--mut);white-space:nowrap}
+.val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 .warn{color:#d9822b;font-size:14px}
+@media(max-width:1100px) and (min-width:901px){main{grid-template-columns:minmax(0,1fr) 290px 200px}.fx{white-space:normal}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{flex:none;height:420px}.panel{overflow:visible}}
 @media(max-width:600px){#stage{height:360px}}
 </style></head><body>
@@ -57,9 +58,8 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   <div id="stage"><canvas id="cv"></canvas>
     <div class="vbtn"><button id="b2d" data-i="v2d">Vista 2D</button><button id="b3d" data-i="v3d">Vista 3D</button></div>
   </div>
-  <section class="res"><div class="cards" id="cards"></div><div class="form" id="form"></div></section>
  </div>
-  <div class="panel">
+  <div class="panel"><h2 data-i="hCfg">Configuración</h2>
     <div class="box"><h3 data-i="hPart">Partícula</h3>
       <select id="sp" aria-label="Partícula"></select>
       <div id="cust"><div class="row"><div><label for="cm" data-i="cm">Masa (u)</label><input id="cm" type="number" step="any" value="1"></div><div><label for="cq" data-i="cq">Carga (e)</label><input id="cq" type="number" step="any" value="1"></div></div></div>
@@ -68,24 +68,23 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <div class="box"><div class="row hd"><h3 data-i="hVel">Velocidad v</h3><input type="text" id="tv" aria-label="m/s"><span>m/s</span></div>
       <input type="range" id="rv" min="2" max="7.4768" step="0.01" aria-label="v">
       <div class="small" data-i="vnote">Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)</div>
-      <label for="rt" style="margin-top:4px"><span data-i="ang">Ángulo entre v y B:</span> <b id="ot">90°</b></label>
-      <input type="range" id="rt" min="15" max="165" step="1" value="90">
+      <div class="row" style="margin-top:4px"><label for="rt" style="flex:none"><span data-i="ang">Ángulo v–B:</span> <b id="ot" style="display:inline-block;width:2.6em">90°</b></label><input type="range" id="rt" min="15" max="165" step="1" value="90"></div>
       <div class="small" data-i="angnote">90° → circunferencia · otro → hélice (en 3D)</div>
     </div>
     <div class="box"><div class="row hd"><h3 data-i="hB">Campo magnético B</h3><input type="text" id="tb" aria-label="T"><span>T</span></div>
       <input type="range" id="rb" min="-5" max="1" step="0.01" aria-label="B">
       <div class="row" style="margin-top:4px"><button id="bout" data-i="out">⊙ Hacia fuera</button><button id="bin" data-i="in">⊗ Hacia dentro</button></div>
+      <div class="sub"><div class="small" data-i="hReg">Región del campo</div>
+      <label class="radio"><input type="radio" name="md" value="orb" checked> <span data-i="orb">Todo el plano: B se activa en el centro y orbita sin parar</span></label>
+      <label class="radio"><input type="radio" name="md" value="semi"> <span data-i="semi">Semiplano: media vuelta y sale (espectrómetro)</span></label></div>
     </div>
-    <div class="box"><h3 data-i="hReg">Región del campo</h3>
-      <label class="radio"><input type="radio" name="md" value="orb" checked> <span data-i="orb">Todo el plano: B se activa cuando la partícula llega al centro y orbita sin parar</span></label>
-      <label class="radio"><input type="radio" name="md" value="semi"> <span data-i="semi">Semiplano: entra por un borde, da media vuelta y sale (espectrómetro)</span></label>
-    </div>
-    <div class="box">
-      <div class="row"><button class="go" id="bgo" data-i="go">▶ Lanzar</button><button id="bpa">⏸ Pausa</button></div>
+    <div class="box"><h3 data-i="hAnim">Animación</h3>
+      <div class="row"><button class="go" id="bgo" data-i="go">▶ Lanzar</button><button id="bpa">⏸ Pausa</button><button id="brs" data-i="restart">↺ Reiniciar</button></div>
       <div class="row" style="margin-top:4px"><label for="rs" style="flex:none" data-i="anim">Velocidad de la animación</label><input type="range" id="rs" min="0.25" max="3" step="0.05" value="1"></div>
-      <label class="radio"><input type="checkbox" id="lk"> <span data-i="lock">Fijar la escala (para comparar radios entre partículas, v o B)</span></label>
+      <label class="radio"><input type="checkbox" id="lk"> <span data-i="lock">Fijar la escala (comparar radios)</span></label>
     </div>
   </div>
+  <div class="panel res"><h2 data-i="hRes">Resultados</h2><div id="res"></div></div>
 </main>
 <script>
 {
@@ -100,20 +99,20 @@ const P=[
  {n:'Deuterón',s:'d⁺',m:3.3435837e-27,q:1},{n:'Partícula alfa',s:'α²⁺',m:6.6446573e-27,q:2},
  {n:'Personalizada',s:'X',x:1}];
 const L={
-es:{title:'Campo magnético: fuerza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidad',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)',ang:'Ángulo entre v y B:',angnote:'90° → circunferencia · otro → hélice (en 3D)',hB:'Campo B',out:'⊙ Hacia fuera',in:'⊗ Hacia dentro',hReg:'Región del campo',orb:'Todo el plano: B se activa cuando la partícula llega al centro y orbita sin parar',semi:'Semiplano: entra por un borde, da media vuelta y sale (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Animación',lock:'Fijar la escala (para comparar radios entre partículas, v o B)',
- cF:'Fuerza de Lorentz',cr:'Radio de giro',cT:'Periodo',cf:'Frecuencia',cs:'Sentido de giro',nospin:'no gira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso de la hélice',
- neutral:'La partícula no tiene carga: <b>F = q·v·B·sen θ = 0</b>. No se desvía.',sen:'sen',pitch:'paso',fnote:'La fuerza es siempre perpendicular a v: cambia la dirección, no el módulo de la velocidad.',
- plane:'plano de la pantalla',edge:'borde del campo',st0:'Partícula sin carga: F = 0, sigue en línea recta',st1:'B = 0 hasta que la partícula llegue al centro',st2:'Ha salido del campo: vuelve a ir en línea recta',st3:'Dentro del campo: F = q · v × B',st4:'Se acerca al campo',hint:'Arrastra para girar · rueda para acercar',end:'Fin del recorrido visible. Pulsa «Lanzar» para repetir.',
+es:{hCfg:'Configuración',hRes:'Resultados',title:'Campo magnético: fuerza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidad',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (no relativista)',ang:'Ángulo v–B:',angnote:'90° → circunferencia · otro → hélice (en 3D)',hB:'Campo B',out:'⊙ Hacia fuera',in:'⊗ Hacia dentro',hReg:'Región del campo',orb:'Todo el plano: B se activa en el centro y orbita sin parar',semi:'Semiplano: media vuelta y sale (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',restart:'↺ Reiniciar',ready:'Pulsa «Lanzar». Sin reiniciar, las trayectorias se superponen',anim:'Velocidad',lock:'Fijar la escala (comparar radios)',
+ cF:'Fuerza de Lorentz',cr:'Radio de giro',cT:'Periodo',cf:'Frecuencia',cs:'Sentido de giro',csn:'visto de frente',hAnim:'Animación',nospin:'no gira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso de la hélice',
+ neutral:'Sin carga: no se desvía.',sen:'sen',pitch:'paso',fnote:'La fuerza es siempre perpendicular a v: cambia la dirección, no el módulo de la velocidad.',
+ plane:'plano de la pantalla',edge:'borde del campo',st0:'Partícula sin carga: F = 0, sigue en línea recta',st1:'B = 0 hasta que la partícula llegue al centro',st2:'Ha salido del campo: vuelve a ir en línea recta',st3:'Dentro del campo: F = q · v × B',st4:'Se acerca al campo',hint:'Arrastra para girar · rueda para acercar',end:'Fin del recorrido visible. «Lanzar» superpone otra; «Reiniciar» borra.',
  P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pion positivo','Pion negativo','Deuterón','Partícula alfa','Personalizada']},
-gl:{title:'Campo magnético: forza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidade',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (non relativista)',ang:'Ángulo entre v e B:',angnote:'90° → circunferencia · outro → hélice (en 3D)',hB:'Campo B',out:'⊙ Cara a fóra',in:'⊗ Cara a dentro',hReg:'Rexión do campo',orb:'Todo o plano: B actívase cando a partícula chega ao centro e orbita sen parar',semi:'Semiplano: entra por un bordo, dá media volta e sae (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',anim:'Animación',lock:'Fixar a escala (para comparar raios entre partículas, v ou B)',
- cF:'Forza de Lorentz',cr:'Raio de xiro',cT:'Período',cf:'Frecuencia',cs:'Sentido de xiro',nospin:'non xira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso da hélice',
- neutral:'A partícula non ten carga: <b>F = q·v·B·sen θ = 0</b>. Non se desvía.',sen:'sen',pitch:'paso',fnote:'A forza é sempre perpendicular a v: cambia a dirección, non o módulo da velocidade.',
- plane:'plano da pantalla',edge:'bordo do campo',st0:'Partícula sen carga: F = 0, segue en liña recta',st1:'B = 0 ata que a partícula chegue ao centro',st2:'Saíu do campo: volve ir en liña recta',st3:'Dentro do campo: F = q · v × B',st4:'Achégase ao campo',hint:'Arrastra para xirar · roda para achegar',end:'Fin do percorrido visible. Preme «Lanzar» para repetir.',
+gl:{hCfg:'Configuración',hRes:'Resultados',title:'Campo magnético: forza de Lorentz',by:'por',v2d:'Vista 2D',v3d:'Vista 3D',hPart:'Partícula',cm:'Masa (u)',cq:'Carga (e)',hVel:'Velocidade',vnote:'Máx. 0,1c ≈ 3·10⁷ m/s (non relativista)',ang:'Ángulo v–B:',angnote:'90° → circunferencia · outro → hélice (en 3D)',hB:'Campo B',out:'⊙ Cara a fóra',in:'⊗ Cara a dentro',hReg:'Rexión do campo',orb:'Todo o plano: B actívase no centro e orbita sen parar',semi:'Semiplano: media volta e sae (espectrómetro)',go:'▶ Lanzar',pause:'⏸ Pausa',resume:'▶ Seguir',restart:'↺ Reiniciar',ready:'Preme «Lanzar». Sen reiniciar, as traxectorias superpóñense',anim:'Velocidade',lock:'Fixar a escala (comparar raios)',
+ cF:'Forza de Lorentz',cr:'Raio de xiro',cT:'Período',cf:'Frecuencia',cs:'Sentido de xiro',csn:'visto de fronte',hAnim:'Animación',nospin:'non xira',ccw:'antihorario ↺',cw:'horario ↻',cp:'Paso da hélice',
+ neutral:'Sen carga: non se desvía.',sen:'sen',pitch:'paso',fnote:'A forza é sempre perpendicular a v: cambia a dirección, non o módulo da velocidade.',
+ plane:'plano da pantalla',edge:'bordo do campo',st0:'Partícula sen carga: F = 0, segue en liña recta',st1:'B = 0 ata que a partícula chegue ao centro',st2:'Saíu do campo: volve ir en liña recta',st3:'Dentro do campo: F = q · v × B',st4:'Achégase ao campo',hint:'Arrastra para xirar · roda para achegar',end:'Fin do percorrido visible. «Lanzar» superpón outra; «Reiniciar» borra.',
  P:['Electrón','Positrón','Protón','Antiprotón','Neutrón','Muón','Antimuón','Pión positivo','Pión negativo','Deuterón','Partícula alfa','Personalizada']},
-en:{title:'Magnetic field: Lorentz force',by:'by',v2d:'2D view',v3d:'3D view',hPart:'Particle',cm:'Mass (u)',cq:'Charge (e)',hVel:'Velocity',vnote:'Max. 0.1c ≈ 3·10⁷ m/s (non-relativistic)',ang:'Angle between v and B:',angnote:'90° → circle · other → helix (see 3D)',hB:'Field B',out:'⊙ Out of the screen',in:'⊗ Into the screen',hReg:'Field region',orb:'Whole plane: B switches on when the particle reaches the centre and it orbits endlessly',semi:'Half-plane: it enters through an edge, makes a half turn and leaves (spectrometer)',go:'▶ Launch',pause:'⏸ Pause',resume:'▶ Resume',anim:'Animation',lock:'Lock the scale (to compare radii between particles, v or B)',
- cF:'Lorentz force',cr:'Radius',cT:'Period',cf:'Frequency',cs:'Rotation',nospin:'no rotation',ccw:'anticlockwise ↺',cw:'clockwise ↻',cp:'Helix pitch',
- neutral:'The particle has no charge: <b>F = q·v·B·sin θ = 0</b>. It is not deflected.',sin:'sin',sen:'sin',pitch:'pitch',fnote:'The force is always perpendicular to v: it changes the direction of the velocity, not its magnitude.',
- plane:'screen plane',edge:'field edge',st0:'Uncharged particle: F = 0, it keeps moving in a straight line',st1:'B = 0 until the particle reaches the centre',st2:'It has left the field: straight line again',st3:'Inside the field: F = q · v × B',st4:'Approaching the field',hint:'Drag to rotate · wheel to zoom',end:'End of the visible path. Press «Launch» to repeat.',
+en:{hCfg:'Settings',hRes:'Results',title:'Magnetic field: Lorentz force',by:'by',v2d:'2D view',v3d:'3D view',hPart:'Particle',cm:'Mass (u)',cq:'Charge (e)',hVel:'Velocity',vnote:'Max. 0.1c ≈ 3·10⁷ m/s (non-relativistic)',ang:'Angle v–B:',angnote:'90° → circle · other → helix (see 3D)',hB:'Field B',out:'⊙ Out of the screen',in:'⊗ Into the screen',hReg:'Field region',orb:'Whole plane: B switches on at the centre, endless orbit',semi:'Half-plane: half turn and out (spectrometer)',go:'▶ Launch',pause:'⏸ Pause',resume:'▶ Resume',restart:'↺ Reset',ready:'Press «Launch». Without resetting, paths are overlaid',anim:'Speed',lock:'Lock the scale (compare radii)',
+ cF:'Lorentz force',cr:'Radius',cT:'Period',cf:'Frequency',cs:'Direction of rotation',csn:'front view',hAnim:'Animation',nospin:'no rotation',ccw:'anticlockwise ↺',cw:'clockwise ↻',cp:'Helix pitch',
+ neutral:'No charge: it is not deflected.',sin:'sin',sen:'sin',pitch:'pitch',fnote:'The force is always perpendicular to v: it changes the direction of the velocity, not its magnitude.',
+ plane:'screen plane',edge:'field edge',st0:'Uncharged particle: F = 0, it keeps moving in a straight line',st1:'B = 0 until the particle reaches the centre',st2:'It has left the field: straight line again',st3:'Inside the field: F = q · v × B',st4:'Approaching the field',hint:'Drag to rotate · wheel to zoom',end:'End of the visible path. «Launch» overlays another; «Reset» clears.',
  P:['Electron','Positron','Proton','Antiproton','Neutron','Muon','Antimuon','Positive pion','Negative pion','Deuteron','Alpha particle','Custom']}};
 let lang='es';try{lang=localStorage.getItem('lorentz-lang')||'es'}catch(e){}if(!L[lang])lang='es';
 const t=k=>L[lang][k];
@@ -126,11 +125,17 @@ const part=()=>{const p=P[S.pi];return p.x?{...p,m:S.cm*U,q:S.cq}:p};
 function phys(){const p=part(),q=p.q*E,m=p.m,th=S.th*Math.PI/180,aq=Math.abs(q);
  const r=q?m*S.v*Math.sin(th)/(aq*S.B):Infinity,T=q?2*Math.PI*m/(aq*S.B):Infinity;
  return{p,q,m,th,F:aq*S.v*S.B*Math.sin(th),r,T,pitch:S.v*Math.cos(th)*T,s:q?-Math.sign(q*S.dir):0}}
-function reset(go){ph=phys();
- if(ph.q&&(!S.lock||!pxm))pxm=0.27*base/ph.r;
+let ghosts=[];
+function keep(){if(sim&&sim.trail.length>5){ghosts.push({tr:sim.trail,col:pcol(),s:ph.p.s});if(ghosts.length>10)ghosts.shift()}}
+function change(){keep();reset(false)}
+function reset(go){const hold=ghosts.length>0;ph=phys();
+ if(ph.q&&((!S.lock&&!hold)||!pxm))pxm=0.27*base/ph.r;
  const rpx=ph.q?ph.r*pxm:Infinity,s=ph.s,om=ph.q?VV/rpx:0;
  const vzv=Math.abs(S.th-90)<0.5?0:VV*Math.cos(ph.th)/Math.sin(ph.th)*S.dir;
- Zmax=base;tg={x:0,y:ph.q?s*Math.min(rpx,0.3*base):0};
+ Zmax=base;if(!hold)tg={x:0,y:ph.q?s*Math.min(rpx,0.3*base):0};
+ else{let lo=0,hi=0;ghosts.forEach(o=>o.tr.forEach(q=>{if(Math.abs(q[0])<W){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])}}));
+  if(ph.q&&rpx<3*base){lo=Math.min(lo,s*rpx*2);hi=Math.max(hi,s*rpx*2)}lo=Math.max(lo,-1.5*base);hi=Math.min(hi,1.5*base);
+  tg={x:0,y:(lo+hi)/2};const need=Math.min(1,0.88*H/Math.max(1,hi-lo));if(need<cam.zoom)cam.zoom=need}
  const ta=Math.min((W/2+30)/VV,vzv?0.5*Zmax/Math.abs(vzv):1e9);
  sim={t:0,ta,x0:-VV*ta,rpx,om,s,vzv,zoff:-Math.sign(vzv)*0.9*Zmax,cy:s*rpx,phi0:s>0?-Math.PI/2:Math.PI/2,trail:[],done:false,msg:''};
  run=!!go;ui()}
@@ -142,7 +147,7 @@ function pos(t){const m=sim,z=m.zoff+m.vzv*(t-m.ta);
 function rot(x,y,z){const a=cam.yaw,b=cam.pitch,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),x1=ca*x+sa*z,z1=-sa*x+ca*z;return[x1,cb*y-sb*z1,sb*y+cb*z1]}
 function prj(x,y,z){const r=rot(x-tg.x,y-tg.y,z),D=3.5*base,f=D/Math.max(D-r[2],80)*cam.zoom;return[W/2+r[0]*f,H/2-r[1]*f]}
 function seg(a,b,col,w,dash){const p=prj(...a),q=prj(...b);g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([])}
-function label(t,x,y,col,bg){g.font='600 15px Archivo,sans-serif';const w=g.measureText(t).width;if(bg){g.fillStyle='rgba(16,19,23,.85)';g.beginPath();g.roundRect(x-w/2-6,y-11,w+12,22,6);g.fill()}g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function label(t,x,y,col,bg){g.font='600 15px Archivo,sans-serif';const w=g.measureText(t).width;if(bg){g.fillStyle='rgba(16,19,23,.85)';g.beginPath();g.roundRect?g.roundRect(x-w/2-6,y-11,w+12,22,6):g.rect(x-w/2-6,y-11,w+12,22);g.fill()}g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
 function sym(x,y,out,col,r,ring){g.strokeStyle=col;g.fillStyle=col;if(ring){g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}const k=ring?r*.6:r;
  if(out){g.beginPath();g.arc(x,y,ring?r*.3:r*.55,0,7);g.fill()}else{g.lineWidth=ring?2:1.6;g.beginPath();g.moveTo(x-k*.7,y-k*.7);g.lineTo(x+k*.7,y+k*.7);g.moveTo(x+k*.7,y-k*.7);g.lineTo(x-k*.7,y+k*.7);g.stroke()}}
 function arrow(o,d,len,col,lab,w,ring){const n=Math.hypot(...d);if(!n)return;d=d.map(v=>v/n);const dc=rot(...d),p=prj(...o);
@@ -164,6 +169,7 @@ function draw(){g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.fill
   for(let x=Math.ceil((tg.x-hw)/G)*G;x<=tg.x+hw;x+=G){if(S.mode==='semi'&&x<G/2)continue;
    for(let y=Math.ceil((tg.y-hh)/G)*G;y<=tg.y+hh;y+=G)arrow([x,y,zl-L/2*S.dir],[0,0,S.dir],L,'#7f9fd0',null,1.4,false)}});g.globalAlpha=1;
  if(S.mode==='semi'){seg([0,tg.y-hh,0],[0,tg.y+hh,0],'rgba(127,159,208,.8)',1.5,[8,6]);const q=prj(0,tg.y+H/2-24,0);label(t('edge'),q[0]+66,q[1],'#7f9fd0',1)}
+ ghosts.forEach(o=>{g.strokeStyle=o.col;g.globalAlpha=.45;g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();o.tr.forEach((q,i)=>{q=prj(...q);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.setLineDash([]);g.globalAlpha=.8;const e=prj(...o.tr[o.tr.length-1]);label(o.s,e[0]+12,e[1]-12,o.col)});g.globalAlpha=1;
  if(sim.trail.length>1){g.strokeStyle=pcol();g.globalAlpha=.75;g.lineWidth=2;g.beginPath();sim.trail.forEach((t,i)=>{const q=prj(...t);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.globalAlpha=1}
  const o=[p.x,p.y,p.z];
  if(p.f&&ph.q){const c=[0,sim.cy,p.z],cs=prj(...c),ps=prj(...o);seg(c,o,'#c77dff',2.5);g.strokeStyle='#c77dff';g.lineWidth=2;g.beginPath();g.moveTo(cs[0]-6,cs[1]);g.lineTo(cs[0]+6,cs[1]);g.moveTo(cs[0],cs[1]-6);g.lineTo(cs[0],cs[1]+6);g.stroke();
@@ -182,21 +188,16 @@ function draw(){g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.fill
   g.strokeStyle='#e8eaee';g.lineWidth=2;g.beginPath();g.moveTo(W-20-Lp,H-30);g.lineTo(W-20,H-30);g.moveTo(W-20-Lp,H-36);g.lineTo(W-20-Lp,H-24);g.moveTo(W-20,H-36);g.lineTo(W-20,H-24);g.stroke();
   g.font='14px Archivo,sans-serif';g.fillStyle='#c9ced6';g.textAlign='center';g.fillText(fmt(nm,1)+' m',W-20-Lp/2,H-46)}
  g.textAlign='left';g.font='14px Archivo,sans-serif';g.fillStyle='#c9ced6';
- const st=t(!ph.q?'st0':!active?'st1':p.out?'st2':p.f?'st3':'st4');
+ const st=t(!run&&sim.t===0?'ready':!ph.q?'st0':!active?'st1':p.out?'st2':p.f?'st3':'st4');
  g.fillText(st,14,24);g.fillStyle='#7d8693';g.fillText(t('hint'),14,44);
  if(sim.msg){g.fillStyle='#ffd27a';g.fillText(t(sim.msg),14,64)}}
-function ui(){const p=ph.p,th=S.th;$('pinfo').innerHTML=`m = ${fmt(p.m)} kg · q = ${p.q?(p.q>0?'+':'−')+(Math.abs(p.q)===1?'':String(Math.abs(p.q)).replace('.',','))+'e':'0'} ${p.q?'= '+fmt(p.q*E)+' C':''}`;
- const cards=[[t('cF'),fmt(ph.F)+' N'],[t('cr'),fmt(ph.r)+' m'],[t('cT'),fmt(ph.T)+' s'],[t('cf'),ph.q?fmt(1/ph.T)+' Hz':'—'],
-  [t('cs'),t(!ph.q?'nospin':ph.s>0?'ccw':'cw')]];
- if(th!==90&&ph.q)cards.push([t('cp'),fmt(Math.abs(ph.pitch))+' m']);
- $('cards').innerHTML=cards.map(c=>`<div class="card"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('');
- const sn=th===90?'':' · '+t('sen')+' '+th+'°',aq=fmt(Math.abs(p.q*E));
- $('form').innerHTML=!p.q?'<div>'+t('neutral')+'</div>':
- `<div><b>F</b> = |q|·v·B·${t('sen')} θ = ${aq} · ${fmt(S.v)} · ${fmt(S.B)}${sn||' · '+t('sen')+' 90°'} = <b>${fmt(ph.F)} N</b></div>
- <div><b>r</b> = m·v·${t('sen')} θ / (|q|·B) = ${fmt(p.m)} · ${fmt(S.v)}${sn} / (${aq} · ${fmt(S.B)}) = <b>${fmt(ph.r)} m</b></div>
- <div><b>T</b> = 2π·m / (|q|·B) = 2π · ${fmt(p.m)} / (${aq} · ${fmt(S.B)}) = <b>${fmt(ph.T)} s</b></div>
- ${th!==90?`<div><b>${t('pitch')}</b> = v·cos θ·T = ${fmt(S.v)} · cos ${th}° · ${fmt(ph.T)} = <b>${fmt(Math.abs(ph.pitch))} m</b></div>`:''}
- <div class="small">${t('fnote')}</div>`;
+function ui(){const p=ph.p,th=S.th;$('pinfo').innerHTML=`m = ${fmt(p.m)} kg<br>q = ${p.q?(p.q>0?'+':'−')+(Math.abs(p.q)===1?'':String(Math.abs(p.q)).replace('.',','))+'e':'0'} ${p.q?'= '+fmt(p.q*E)+' C':''}`;
+ const sn=t('sen'),B=(h,fx,v,x='')=>`<div class="box"><h3>${h}</h3>${fx?`<div class="fx">${fx}</div>`:''}<div class="val">${v}</div>${x}</div>`;
+ $('res').innerHTML=!p.q?B(t('cF'),'F = |q|·v·B·'+sn+' θ','0 N',`<div class="small">${t('neutral')}</div>`):
+ B(t('cF'),`F = |q|·v·B·${sn} θ`,fmt(ph.F)+' N',`<div class="small">${t('fnote')}</div>`)+
+ B(t('cr'),`r = m·v·${sn} θ / (|q|·B)`,fmt(ph.r)+' m')+B(t('cT'),'T = 2π·m / (|q|·B)',fmt(ph.T)+' s')+
+ B(t('cf'),'f = 1 / T',fmt(1/ph.T)+' Hz')+B(t('cs'),t('csn'),t(ph.s>0?'ccw':'cw'))+
+ (th!==90?B(t('cp'),`${t('pitch')} = v·cos θ·T`,fmt(Math.abs(ph.pitch))+' m'):'');
  $('bout').classList.toggle('on',S.dir>0);$('bin').classList.toggle('on',S.dir<0);$('bpa').textContent=t(run?'pause':'resume')}
 function step(dt){if(!run||sim.done)return;const T=dt*S.sp,n=Math.min(600,Math.max(1,Math.ceil((sim.om||0)*T/0.04)));let p;
  for(let i=0;i<n;i++){sim.t+=T/n;p=pos(sim.t);const l=sim.trail[sim.trail.length-1];if(!l||Math.hypot(p.x-l[0],p.y-l[1],p.z-l[2])>1.5)sim.trail.push([p.x,p.y,p.z])}
@@ -219,18 +220,18 @@ function setLang(l){lang=l;try{localStorage.setItem('lorentz-lang',l)}catch(e){}
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  $('sp').innerHTML=P.map((p,i)=>`<option value="${i}">${t('P')[i]} (${p.s})</option>`).join('');$('sp').value=S.pi;if(ph)ui()}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));setLang(lang);
-$('sp').onchange=e=>{S.pi=+e.target.value;$('cust').style.display=P[S.pi].x?'block':'none';reset(true)};
-$('cm').oninput=e=>{const v=parseFloat(e.target.value);if(v>0){S.cm=v;reset(true)}};
-$('cq').oninput=e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.cq=v;reset(true)}};
-function setV(v,from){S.v=Math.max(100,Math.min(0.1*C0,v));if(from!=='r')$('rv').value=Math.log10(S.v);if(from!=='t')$('tv').value=fmt(S.v);reset(true)}
-function setB(b,from){S.B=Math.max(1e-5,Math.min(10,b));if(from!=='r')$('rb').value=Math.log10(S.B);if(from!=='t')$('tb').value=fmt(S.B);reset(true)}
+$('sp').onchange=e=>{S.pi=+e.target.value;$('cust').style.display=P[S.pi].x?'block':'none';change()};
+$('cm').oninput=e=>{const v=parseFloat(e.target.value);if(v>0){S.cm=v;change()}};
+$('cq').oninput=e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.cq=v;change()}};
+function setV(v,from){S.v=Math.max(100,Math.min(0.1*C0,v));if(from!=='r')$('rv').value=Math.log10(S.v);if(from!=='t')$('tv').value=fmt(S.v);change()}
+function setB(b,from){S.B=Math.max(1e-5,Math.min(10,b));if(from!=='r')$('rb').value=Math.log10(S.B);if(from!=='t')$('tb').value=fmt(S.B);change()}
 $('rv').oninput=e=>setV(10**e.target.value,'r');$('tv').onchange=e=>{const v=parseNum(e.target.value);v>0?setV(v,''):($('tv').value=fmt(S.v))};
 $('rb').oninput=e=>setB(10**e.target.value,'r');$('tb').onchange=e=>{const v=parseNum(e.target.value);v>0?setB(v,''):($('tb').value=fmt(S.B))};
-$('rt').oninput=e=>{S.th=+e.target.value;$('ot').textContent=S.th+'°';reset(true)};
-$('bout').onclick=()=>{S.dir=1;reset(true)};$('bin').onclick=()=>{S.dir=-1;reset(true)};
-document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{S.mode=r.value;reset(true)});
-$('bgo').onclick=()=>reset(true);$('bpa').onclick=()=>{if(sim.done)return reset(true);run=!run;ui()};
-$('rs').oninput=e=>S.sp=+e.target.value;$('lk').onchange=e=>{S.lock=e.target.checked;if(!S.lock)reset(true)};
+$('rt').oninput=e=>{S.th=+e.target.value;$('ot').textContent=S.th+'°';change()};
+$('bout').onclick=()=>{S.dir=1;change()};$('bin').onclick=()=>{S.dir=-1;change()};
+document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{S.mode=r.value;change()});
+$('bgo').onclick=()=>{keep();reset(true)};$('brs').onclick=()=>{ghosts=[];sim.trail=[];reset(false)};$('bpa').onclick=()=>{if(sim.done){keep();return reset(true)}run=!run;ui()};
+$('rs').oninput=e=>S.sp=+e.target.value;$('lk').onchange=e=>{S.lock=e.target.checked;if(!S.lock)change()};
 $('rv').value=Math.log10(S.v);$('tv').value=fmt(S.v);$('rb').value=Math.log10(S.B);$('tb').value=fmt(S.B);
 requestAnimationFrame(frame);
 }
